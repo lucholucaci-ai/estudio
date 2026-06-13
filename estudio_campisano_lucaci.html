@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio Campisano &amp; Lucaci | Contadores Públicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1A2A3A;
+    --navy-lt: #2C3E50;
+    --gold:    #B8922A;
+    --gold-lt: #D4A944;
+    --cream:   #F8F6F1;
+    --white:   #FFFFFF;
+    --gray-1:  #F2F0EB;
+    --gray-2:  #E0DDD6;
+    --gray-3:  #9A9690;
+    --gray-4:  #5C5A57;
+    --text:    #1A1918;
+    --text-md: #3D3B38;
+    --text-lt: #6B6966;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-2);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .logo-text { line-height: 1.2; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+  }
+  .logo-sub {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--gray-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-lt);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--navy-lt) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 6rem 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 520px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 1.25rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold-lt);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-lt); }
+
+  .btn-outline-white {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.85);
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: border-color .2s, color .2s;
+    display: inline-block;
+  }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+  /* Hero right — decorative card */
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .hero-card-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold-lt);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+  }
+  .service-pill:last-child { border-bottom: none; padding-bottom: 0; }
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--gray-2);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat-item {
+    padding: 2rem;
+    text-align: center;
+    border-right: 1px solid var(--gray-2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--navy);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 5rem 2.5rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--gray-2);
+    padding-bottom: 1.5rem;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--navy);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gray-2);
+    border: 1px solid var(--gray-2);
+  }
+
+  .svc {
+    background: var(--white);
+    padding: 2rem 1.75rem;
+    transition: background .2s;
+  }
+  .svc:hover { background: var(--cream); }
+
+  .svc-num {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+
+  .svc h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .svc p {
+    font-size: 13px;
+    color: var(--text-lt);
+    line-height: 1.7;
+  }
+
+  /* ── WHY US ── */
+  .why {
+    background: var(--navy);
+    color: var(--white);
+    padding: 5rem 2.5rem;
+  }
+
+  .why-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .why h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .why p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .why-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .why-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(184,146,42,0.2);
+    border: 1px solid rgba(184,146,42,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .why-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--gold-lt);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .why-point h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .why-point p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin: 0;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 5rem 2.5rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .contact-left p {
+    font-size: 14px;
+    color: var(--text-lt);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-md);
+  }
+
+  .contact-row svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .contact-row a {
+    color: var(--text-md);
+    text-decoration: none;
+  }
+  .contact-row a:hover { color: var(--gold); }
+
+  /* Contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-lt);
+    letter-spacing: 0.04em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-2);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--navy);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .btn-submit {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  .btn-submit:hover { background: var(--navy-lt); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cream);
+    border-top: 1px solid var(--gray-2);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--gray-3);
+  }
+
+  .footer-legal {
+    font-size: 12px;
+    color: var(--gray-3);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 3.5rem 1.25rem; gap: 2rem; min-height: auto; }
+    .hero h1 { font-size: 2rem; }
+    .hero-card { display: none; }
+    .stats-bar { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--gray-2); }
+    .stat-item:last-child { border-bottom: none; }
+    .services { padding: 3rem 1.25rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .why { padding: 3.5rem 1.25rem; }
+    .why-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact { grid-template-columns: 1fr; padding: 3rem 1.25rem; gap: 2.5rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo" aria-label="Inicio">
+    <!-- Logo marca -->
+    <svg class="logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="42" height="42" rx="4" fill="#1A2A3A"/>
+      <!-- Letras C&L estilizadas -->
+      <text x="7" y="27" font-family="Georgia, serif" font-size="16" font-weight="400" fill="#B8922A">C</text>
+      <text x="19" y="27" font-family="Georgia, serif" font-size="10" font-weight="300" fill="rgba(255,255,255,0.5)">&amp;</text>
+      <text x="27" y="27" font-family="Georgia, serif" font-size="16" font-weight="400" fill="#B8922A">L</text>
+      <!-- línea inferior dorada -->
+      <rect x="7" y="30" width="28" height="1.5" fill="#B8922A" opacity="0.6"/>
+    </svg>
+    <div class="logo-text">
+      <div class="logo-name">Campisano &amp; Lucaci</div>
+      <div class="logo-sub">Contadores Públicos</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Consultar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Caseros · Bs. As.</div>
+    <h1>Tu negocio, <em>ordenado</em> y en regla</h1>
+    <p class="hero-desc">Asesoramiento contable e impositivo para personas, autónomos y empresas. Experiencia, compromiso y atención personalizada en cada consulta.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-gold">Solicitar consulta</a>
+      <a href="#servicios" class="btn-outline-white">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-title">Áreas de práctica</div>
+    <div class="service-pill"><span class="pill-dot"></span>Impuestos y AFIP</div>
+    <div class="service-pill"><span class="pill-dot"></span>Liquidación de sueldos</div>
+    <div class="service-pill"><span class="pill-dot"></span>Monotributo y autónomos</div>
+    <div class="service-pill"><span class="pill-dot"></span>Sociedades comerciales</div>
+    <div class="service-pill"><span class="pill-dot"></span>Estados contables</div>
+    <div class="service-pill"><span class="pill-dot"></span>Asesoría a empresas</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">+10</span>
+    <div class="stat-label">Años de trayectoria</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">+50</span>
+    <div class="stat-label">Clientes activos</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <div class="stat-label">Dedicación profesional</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Lo que hacemos</div>
+      <h2>Nuestros servicios</h2>
+    </div>
+    <a href="#contacto" class="btn-gold" style="font-size:13px; padding:10px 20px;">Consultar servicio</a>
+  </div>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <h3>Impuestos y AFIP</h3>
+      <p>Declaraciones juradas de IVA, Ganancias y Bienes Personales. Gestión de trámites y representación ante AFIP.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <h3>Liquidación de sueldos</h3>
+      <p>Recibos de haberes, liquidaciones mensuales, aguinaldos, vacaciones y gestión de cargas sociales.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <h3>Monotributo y autónomos</h3>
+      <p>Alta, categorización, recategorizaciones periódicas y seguimiento de aportes para trabajadores independientes.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <h3>Asesoría a empresas</h3>
+      <p>Planificación contable, análisis de costos y rentabilidad, y acompañamiento a PyMEs en su crecimiento.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <h3>Sociedades comerciales</h3>
+      <p>Constitución de S.A., S.R.L. y otras formas societarias. Inscripción, estatutos y asesoramiento legal-contable.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <h3>Estados contables</h3>
+      <p>Elaboración, análisis e interpretación de balances e informes contables conforme normativa vigente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="nosotros">
+  <div class="why-inner">
+    <div>
+      <h2>Un estudio con raíces y visión de futuro</h2>
+      <p>Somos un estudio contable con años de experiencia en el rubro, brindando asesoramiento cercano y profesional a cada uno de nuestros clientes.</p>
+    </div>
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h4>Confianza y confidencialidad</h4>
+          <p>Tu información financiera y contable está protegida con total discreción profesional.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <h4>Cumplimiento en tiempo y forma</h4>
+          <p>Vencimientos al día, presentaciones en término y sin sorpresas de último momento.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Atención personalizada</h4>
+          <p>Cada cliente tiene sus particularidades. Trabajamos a medida, no en serie.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div>
+          <h4>Honorarios transparentes</h4>
+          <p>Sin costos ocultos. Acordamos los honorarios de forma clara antes de comenzar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="contact-left">
+    <h2>Hablemos de tu situación contable</h2>
+    <p>Ya sea que estés empezando, creciendo o necesités poner todo en orden, estamos para ayudarte. Contactanos por cualquiera de estos medios.</p>
+    <div class="contact-info">
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:+5491153792518">+54 9 11 5379-2518</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <a href="https://wa.me/5491153792518?text=Hola!%20Necesito%20consultarte%20sobre%E2%80%A6" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:estudiocampisano@hotmail.com.ar">estudiocampisano@hotmail.com.ar</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Caseros, Tres de Febrero, Buenos Aires</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-group">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" placeholder="Tu nombre">
+    </div>
+    <div class="form-group">
+      <label for="servicio">Servicio de interés</label>
+      <select id="servicio">
+        <option value="">Seleccioná un servicio...</option>
+        <option>Impuestos y AFIP</option>
+        <option>Liquidación de sueldos</option>
+        <option>Monotributo y autónomos</option>
+        <option>Asesoría a empresas</option>
+        <option>Sociedades comerciales</option>
+        <option>Estados contables</option>
+        <option>Otro / No sé aún</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="mensaje">Mensaje (opcional)</label>
+      <textarea id="mensaje" placeholder="Contanos brevemente tu consulta..."></textarea>
+    </div>
+    <button class="btn-submit" onclick="enviarWhatsApp()">Enviar consulta por WhatsApp</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 Estudio Campisano &amp; Lucaci · Contadores Públicos · Caseros, Tres de Febrero, Bs. As.</div>
+
+</footer>
+
+<script>
+function enviarWhatsApp() {
+  const nombre = document.getElementById('nombre').value.trim();
+  const servicio = document.getElementById('servicio').value;
+  const mensaje = document.getElementById('mensaje').value.trim();
+
+  let texto = 'Hola! Me comunico desde la página web del estudio.';
+  if (nombre) texto += `\nMi nombre es: ${nombre}.`;
+  if (servicio) texto += `\nConsulta sobre: ${servicio}.`;
+  if (mensaje) texto += `\nDetalle: ${mensaje}`;
+
+  const url = `https://wa.me/5491153792518?text=${encodeURIComponent(texto)}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
